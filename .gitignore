@@ -80,3 +80,5 @@ x64/
 
 # Внутренняя папка Visual Studio (кэш, базы данных Intellisense)
 .vs/
+
+.vscode/
