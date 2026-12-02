@@ -8,9 +8,9 @@ private:
 	int password;
 public:
 	Admin(std::string name, std::string surname, int age, int password);
-
-	int getPassword();
-	bool truePassword(int pass);
+	Admin(int id, std::string name, std::string surname, int age, int password);
+	int getPassword()const;
+	bool truePassword(int pass)const;
 	void admin(DrivingSchool& school);
 	void DeleteStudent(DrivingSchool& school);
 	void DeleteInstructor(DrivingSchool& school);

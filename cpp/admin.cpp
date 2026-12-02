@@ -10,12 +10,19 @@ Admin::Admin(std::string name, std::string surname, int age, int password) : Per
 		throw InvalidDataException("Admin password must be positive.\n");
 	this->password = password;
 }
+Admin::Admin(int id, std::string name, std::string surname, int age, int password) : Person(id, name, surname, age), password(password) {
+	if (id <= 0)
+		throw InvalidDataException("Restored administrator ID must be positive.");
 
-int Admin::getPassword() {
+	if (password <= 0)
+		throw InvalidDataException("Admin password must be positive.");
+}
+
+int Admin::getPassword() const{
 	return this->password;
 }
 
-bool Admin::truePassword(int pass) {
+bool Admin::truePassword(int pass) const{
 	return this->password == pass;
 }
 

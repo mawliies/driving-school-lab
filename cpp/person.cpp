@@ -1,9 +1,6 @@
 #include "person.h"
-Person::Person(std::string name, std::string surname, int age) {
-	this->name = name;
-	this->surname = surname;
-	this->age = age;
-}
+Person::Person(std::string name, std::string surname, int age) : id(0), name(std::move(name)), surname(std::move(surname)), age(age) {}
+Person::Person(int id, std::string name, std::string surname, int age) : id(id), name(std::move(name)), surname(std::move(surname)), age(age) {}
 
 std::string Person::getName() const{
 	return this->name;
@@ -15,6 +12,9 @@ std::string Person::getSurname() const {
 
 int Person::getAge() const {
 	return this->age;
+}
+int Person::getId() const {
+	return id;
 }
 void Person::setName(std::string name) {
 	this->name = name;

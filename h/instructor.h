@@ -15,8 +15,10 @@ private:
 	Collection<Categories> allowedCategory;
 public:
 	Instructor(std::string name, std::string surname, int age, int drivingExperience, Categories category);
-
+	Instructor(int id, std::string name, std::string surname, int age, int drivingExperience, Categories category);
 	int getExperience()const;
+	int getCategoryCount() const;
+	Categories getCategoryAt(int index) const;
 	void addCategory(Categories owned);
 	bool hasCategory(Categories ctg);
 	bool operator>(const Instructor& other)const;

@@ -3,24 +3,38 @@
 #include "student.h"
 #include "AllExceptions.h"
 #include <iomanip>
+namespace {
+	void validateInstructorData(int age,int experience,Categories category) {
+	if (age < 18 || age > 100)
+		throw AgeRestrictionException("Instructor must be between 18 and 100 years old.");
 
-Instructor::Instructor(std::string name, std::string surname, int age, int drivingExperience, Categories ctg)
-	: Person(name, surname, age) {
-	if (age < 18)
-		throw AgeRestrictionException("Instructor must be at least 18 years old.\n");
-	if (drivingExperience < 0 || drivingExperience >(age - 18))
-		throw InvalidDataException("Invalid driving experience (" + std::to_string(drivingExperience) + " years) for age " + std::to_string(age) + ".\n");
-	if (ctg < Categories::AM || ctg > Categories::I)
-		throw OutOfRangeException(static_cast<int>(ctg), 6);
+	if (experience < 0 || experience > age - 18)
+		throw InvalidDataException("Invalid driving experience for instructor age.");
 
-	this->drivingExperience = drivingExperience;
-	this->allowedCategory.add(ctg);
+	if (category < Categories::AM || category > Categories::I)
+		throw OutOfRangeException(static_cast<int>(category), 6);
+	}
 }
-
+Instructor::Instructor(std::string name, std::string surname, int age, int drivingExperience, Categories category) : Person(name, surname, age), drivingExperience(drivingExperience) {
+	validateInstructorData(age, drivingExperience, category);
+	allowedCategory.add(category);
+}
+Instructor::Instructor(int id, std::string name, std::string surname, int age, int drivingExperience, Categories category) : Person(id, name, surname, age), drivingExperience(drivingExperience) {
+	if (id <= 0)
+		throw InvalidDataException("Restored instructor ID must be positive.");
+	validateInstructorData(age, drivingExperience, category);
+	allowedCategory.add(category);
+}
 int Instructor::getExperience() const {
 	return this->drivingExperience;
 }
+int Instructor::getCategoryCount() const {
+	return allowedCategory.getSize();
+}
 
+Categories Instructor::getCategoryAt(int index) const {
+	return allowedCategory.get(index);
+}
 void Instructor::addCategory(Categories owned) {
 	if (owned < Categories::AM || owned > Categories::I)
 		throw OutOfRangeException(static_cast<int>(owned), 6);

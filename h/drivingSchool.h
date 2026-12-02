@@ -7,6 +7,7 @@ class Person;
 class Instructor;
 class Student;
 class Admin;
+class FileManager;
 enum Categories {
 	AM, A, B, C, D, F, I
 };
@@ -15,13 +16,19 @@ std::string ctgToString(Categories ctg);
 class DrivingSchool {
 private:
 	Collection<Person*> members;
+	int nextId;
+	FileManager* fileManager;
 	friend class Admin;
+	friend class FileManager;
 public:
 	DrivingSchool();
 	DrivingSchool& operator+=(Person* newMember);
 	DrivingSchool& operator-=(Person* newMember);
 	friend void defining(DrivingSchool& school, Student* stud);
 	Collection<Person*>& getMembers();
+	int getNextId() const;
+	void setFileManager(FileManager* manager);
+	void logEvent(const std::string& message) const;
 	void registration();
 	void profile(Student* stud);
 	void findStudent();

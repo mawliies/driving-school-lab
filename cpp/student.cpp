@@ -15,20 +15,29 @@ Student::Student(std::string name, std::string surname, int age, Categories cate
 	this->category = category;
 	this->instructor = instructor;
 }
+Student::Student(int id, std::string name, std::string surname, int age, Categories category, Instructor* instructor) : Person(id, name, surname, age), category(category), instructor(instructor) {
+	
+	if (id <= 0)
+		throw InvalidDataException("Restored student ID must be positive.");
 
-Categories Student::getCategory() {
+	if (category < Categories::AM || category > Categories::I)
+		throw OutOfRangeException(static_cast<int>(category), 6);
+
+	if (instructor != nullptr && !instructor->hasCategory(category))
+		throw InvalidOperationException("Assigned instructor does not have the required category.");
+}
+Categories Student::getCategory() const{
 	return this->category;
 }
 
-Instructor* Student::getInstructor() {
+Instructor* Student::getInstructor() const{
 	return this->instructor;
 }
 
 void Student::setInstructor(Instructor* instr) {
 
-	if (instr != nullptr && !instr->hasCategory(this->category)) {
+	if (instr != nullptr && !instr->hasCategory(this->category)) 
 		throw InvalidOperationException("Instructor " + instr->getName() + " cannot teach category " + ctgToString(this->category) + "\n");
-	}
 	this->instructor = instr;
 }
 

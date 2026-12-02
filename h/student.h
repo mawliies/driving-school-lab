@@ -12,9 +12,9 @@ private:
 	Instructor* instructor;
 public:
 	Student(std::string name, std::string surname, int age, Categories category, Instructor* instructor = nullptr);
-
-	Categories getCategory();
-	Instructor* getInstructor();
+	Student(int id, std::string name, std::string surname, int age, Categories category, Instructor* instructor = nullptr);
+	Categories getCategory()const;
+	Instructor* getInstructor()const;
 	bool operator==(const Student& other)const;
 	bool hasInstructor(Instructor* instr);
 	void setInstructor(Instructor* instr);
