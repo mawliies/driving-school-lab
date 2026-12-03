@@ -284,6 +284,8 @@ bool FileManager::readPersonRecord(std::ifstream& in, PersonRecord& record) cons
 }
 
 Instructor* FileManager::findInstructorById(int instructorId, Collection<PersonRecord>& records,Person** loadedObjects) const {
+    if (loadedObjects == nullptr || records.getSize() == 0)
+        return nullptr;
     for (int i = 0; i < records.getSize(); i++) {
         PersonRecord record = records.get(i);
         if (record.type == "INSTRUCTOR" && record.id == instructorId) {
@@ -364,6 +366,8 @@ void FileManager::validateStudentInstructorLinks(Collection<PersonRecord>& recor
     }
 }
 void FileManager::createInstructors(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    if (loadedObjects == nullptr || records.getSize() == 0)
+        return;
     for (int i = 0; i < records.getSize(); i++) {
         PersonRecord record = records.get(i);
         if (record.type != "INSTRUCTOR")
@@ -375,6 +379,8 @@ void FileManager::createInstructors(Collection<PersonRecord>& records, Person** 
     }
 }
 void FileManager::createAdmins(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    if (loadedObjects == nullptr || records.getSize() == 0)
+        return;
     for (int i = 0; i < records.getSize(); i++) {
         PersonRecord record = records.get(i);
         if (record.type == "ADMIN") 
@@ -382,6 +388,8 @@ void FileManager::createAdmins(Collection<PersonRecord>& records, Person** loade
     }
 }
 void FileManager::createStudents(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    if (loadedObjects == nullptr || records.getSize() == 0)
+        return;
     for (int i = 0; i < records.getSize(); i++) {
         PersonRecord record = records.get(i);
         if (record.type != "STUDENT")
@@ -420,10 +428,13 @@ void FileManager::deleteLoadedObjects(Person** loadedObjects, int memberCount) c
 }
 void FileManager::restoreMembers(DrivingSchool& school, Collection<PersonRecord>& records, int loadedNextId) const {
     int memberCount = records.getSize();
-    Person** loadedObjects = new Person * [memberCount];
-    for (int i = 0; i < memberCount; i++)
-        loadedObjects[i] = nullptr;
     bool transferredToSchool = false;
+    if (memberCount == 0) {
+        installLoadedMembers(school, nullptr, 0, loadedNextId, transferredToSchool);
+        return;
+    }
+    Person** loadedObjects = new Person * [memberCount]();
+
     try {
         createInstructors(records, loadedObjects);
         createAdmins(records, loadedObjects);
