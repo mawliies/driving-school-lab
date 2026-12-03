@@ -61,32 +61,35 @@ void FileManager::validateRecord(const PersonRecord& record) const {
         if (record.age < 18 || record.age > 100)
             throw AgeRestrictionException("Instructor age must be between 18 and 100.");
 
-        if (record.experience < 0 || record.experience > record.age - 18) 
+        if (record.experience < 0 || record.experience > record.age - 18)
             throw InvalidDataException("Invalid instructor driving experience.");
-       
+
         if (record.categoryCount < 1 || record.categoryCount > 7)
             throw InvalidDataException("Instructor category count must be from 1 to 7.");
 
         for (int i = 0; i < record.categoryCount; i++) {
-            if (record.categories[i] < 0 || record.categories[i] > 6) 
+            if (record.categories[i] < 0 || record.categories[i] > 6)
                 throw InvalidDataException("Instructor contains an invalid category.");
-            
-            for (int j = 0; j < i; j++) 
+
+            for (int j = 0; j < i; j++) {
                 if (record.categories[i] == record.categories[j])
                     throw DuplicateDataException("Instructor driving category.");
+            }
         }
     }
     else if (record.type == "STUDENT") {
         validateStudentData(record.age, record.category);
+
         if (record.instructorId < 0)
             throw InvalidDataException("Student instructor ID cannot be negative.");
     }
-    else if (record.type == "ADMIN") 
+    else if (record.type == "ADMIN") {
         if (record.password <= 0)
             throw InvalidDataException("Administrator password must be positive.");
-    else 
+    }
+    else {
         throw InvalidDataException("Unknown person type in database.");
-    
+    }
 }
 
 void FileManager::validateInstructorForSave(const Instructor& instructor) const {
@@ -264,14 +267,17 @@ bool FileManager::readPersonRecord(std::ifstream& in, PersonRecord& record) cons
             if (!(in >> record.categories[i]))
                 throw InvalidDataException("Missing instructor category value.");
     }
-    else if (record.type == "STUDENT") 
-        if (!(in >> record.id >> record.name >> record.surname >> record.age >> record.category >> record.instructorId)) 
+    else if (record.type == "STUDENT") {
+        if (!(in >> record.id >> record.name >> record.surname >> record.age >> record.category >> record.instructorId))
             throw InvalidDataException("Incorrect or incomplete STUDENT record.");
-    else if (record.type == "ADMIN") 
-        if (!(in >> record.id >> record.name >> record.surname >> record.age >> record.password)) 
+    }
+    else if (record.type == "ADMIN") {
+        if (!(in >> record.id >> record.name >> record.surname >> record.age >> record.password))
             throw InvalidDataException("Incorrect or incomplete ADMIN record.");
-    else 
+    }
+    else {
         throw InvalidDataException("Unknown member record type: " + record.type);
+    }
 
     validateRecord(record);
     return true;
@@ -286,84 +292,55 @@ Instructor* FileManager::findInstructorById(int instructorId, Collection<PersonR
     }
     return nullptr;
 }
-
-bool FileManager::loadDatabase(DrivingSchool& school) {
-    errno = 0;
-    std::FILE* fileCheck = nullptr;
-    errno_t errorCode = fopen_s(&fileCheck,databaseFile.c_str(),"r");
-    if (errorCode != 0 || fileCheck == nullptr) {
-        if (errorCode == ENOENT)
-            return false;
-        throw InvalidOperationException("Cannot access database file: " + databaseFile);
-    }
-    std::fclose(fileCheck);
-    std::ifstream in(databaseFile.c_str());
-    if (!in.is_open())
-        throw InvalidOperationException("Cannot open database file for reading: " + databaseFile);
+void FileManager::readDatabaseHeader(std::ifstream& in, int& loadedNextId, int& memberCount) const {
     std::string signature;
     std::string keyword;
     int version = 0;
-    int loadedNextId = 0;
-    int memberCount = 0;
 
-    if (!(in >> signature) || signature != "DRIVING_SCHOOL_DATABASE") 
+    if (!(in >> signature) || signature != "DRIVING_SCHOOL_DATABASE")
         throw InvalidDataException("Invalid database signature.");
-    
-    if (!(in >> keyword >> version) || keyword != "VERSION") 
+
+    if (!(in >> keyword >> version) || keyword != "VERSION")
         throw InvalidDataException("Missing or invalid VERSION field.");
-  
+
     if (version != DATABASE_VERSION)
         throw InvalidDataException("Unsupported database version.");
 
-    if (!(in >> keyword >> loadedNextId) || keyword != "NEXT_ID" || loadedNextId <= 0) 
+    if (!(in >> keyword >> loadedNextId) || keyword != "NEXT_ID" || loadedNextId <= 0)
         throw InvalidDataException("Missing or invalid NEXT_ID field.");
-    
-    if (!(in >> keyword >> memberCount) || keyword != "MEMBERS" || memberCount < 0 || memberCount > MAX_MEMBERS_IN_FILE) 
+
+    if (!(in >> keyword >> memberCount) || keyword != "MEMBERS" || memberCount < 0 || memberCount > MAX_MEMBERS_IN_FILE)
         throw InvalidDataException("Missing or invalid MEMBERS field.");
-    
-    Collection<PersonRecord> records;
-    int maxId = 0;
+}
+void FileManager::readPersonRecords(std::ifstream& in, int memberCount, Collection<PersonRecord>& records, int& maxId) const{
+    maxId = 0;
     for (int i = 0; i < memberCount; i++) {
         PersonRecord record;
 
         if (!readPersonRecord(in, record))
             throw InvalidDataException("Unexpected end of database while reading members.");
 
-        for (int j = 0; j < records.getSize(); j++) 
+        for (int j = 0; j < records.getSize(); j++)
             if (records.get(j).id == record.id)
                 throw DuplicateDataException("Person ID in database.");
-        
+
         if (record.id > maxId)
             maxId = record.id;
 
         if (record.type == "STUDENT") {
             for (int j = 0; j < records.getSize(); j++) {
                 PersonRecord previous = records.get(j);
-                if (previous.type == "STUDENT" && previous.name == record.name && previous.surname == record.surname) 
+                if (previous.type == "STUDENT" && previous.name == record.name && previous.surname == record.surname)
                     throw DuplicateDataException(record.name + " " + record.surname);
             }
         }
         records.add(record);
     }
-
-    if (loadedNextId <= maxId)
-        throw InvalidDataException("NEXT_ID must be greater than every stored ID.");
-
-    std::string endMarker;
-
-    if (!(in >> endMarker) || endMarker != "END")
-        throw InvalidDataException("Database END marker is missing.");
-
-    std::string extraData;
-
-    if (in >> extraData)
-        throw InvalidDataException("Unexpected data found after END marker.");
-
-    if (in.bad())
-        throw InvalidDataException("Error while reading database file.");
+}
+void FileManager::validateStudentInstructorLinks(Collection<PersonRecord>& records) const {
     for (int i = 0; i < records.getSize(); i++) {
         PersonRecord studentRecord = records.get(i);
-        if (studentRecord.type != "STUDENT" || studentRecord.instructorId == 0) 
+        if (studentRecord.type != "STUDENT" || studentRecord.instructorId == 0)
             continue;
         bool instructorFound = false;
         bool categorySupported = false;
@@ -385,60 +362,118 @@ bool FileManager::loadDatabase(DrivingSchool& school) {
         if (!categorySupported)
             throw InvalidDataException("Assigned instructor does not support student's category.");
     }
+}
+void FileManager::createInstructors(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    for (int i = 0; i < records.getSize(); i++) {
+        PersonRecord record = records.get(i);
+        if (record.type != "INSTRUCTOR")
+            continue;
+        Instructor* instructor = new Instructor(record.id, record.name, record.surname, record.age, record.experience, static_cast<Categories>(record.categories[0]));
+        loadedObjects[i] = instructor;
+        for (int j = 1; j < record.categoryCount; j++) 
+            instructor->addCategory(static_cast<Categories>(record.categories[j]));
+    }
+}
+void FileManager::createAdmins(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    for (int i = 0; i < records.getSize(); i++) {
+        PersonRecord record = records.get(i);
+        if (record.type == "ADMIN") 
+            loadedObjects[i] = new Admin(record.id, record.name, record.surname, record.age, record.password);
+    }
+}
+void FileManager::createStudents(Collection<PersonRecord>& records, Person** loadedObjects) const {
+    for (int i = 0; i < records.getSize(); i++) {
+        PersonRecord record = records.get(i);
+        if (record.type != "STUDENT")
+            continue;
+        Instructor* assignedInstructor = nullptr;
+        if (record.instructorId != 0) {
+            assignedInstructor = findInstructorById(record.instructorId, records, loadedObjects);
+            if (assignedInstructor == nullptr)
+                throw NotFoundException("Cannot restore student's instructor.");
+        }
+        loadedObjects[i] = new Student(record.id, record.name, record.surname, record.age, static_cast<Categories>(record.category), assignedInstructor);
+    }
+}
+
+void FileManager::installLoadedMembers(DrivingSchool& school, Person** loadedObjects, int memberCount, int loadedNextId, bool& transferredToSchool) const {
+    Collection<Person*> newMembers;
+    for (int i = 0; i < memberCount; i++) {
+        if (loadedObjects[i] == nullptr)
+            throw InvalidDataException("A database member was not restored.");
+        newMembers.add(loadedObjects[i]);
+    }
+    Collection<Person*> oldMembers(school.members);
+    school.members = newMembers;
+    school.nextId = loadedNextId;
+    transferredToSchool = true;
+    for (int i = 0; i < oldMembers.getSize(); i++)
+        delete oldMembers.get(i);
+}
+void FileManager::deleteLoadedObjects(Person** loadedObjects, int memberCount) const {
+    if (loadedObjects == nullptr)
+        return;
+    for (int i = 0; i < memberCount; i++) {
+        delete loadedObjects[i];
+        loadedObjects[i] = nullptr;
+    }
+}
+void FileManager::restoreMembers(DrivingSchool& school, Collection<PersonRecord>& records, int loadedNextId) const {
+    int memberCount = records.getSize();
     Person** loadedObjects = new Person * [memberCount];
     for (int i = 0; i < memberCount; i++)
         loadedObjects[i] = nullptr;
     bool transferredToSchool = false;
-
     try {
-        for (int i = 0; i < records.getSize(); i++) {
-            PersonRecord record = records.get(i);
-            if (record.type != "INSTRUCTOR")
-                continue;
-            Instructor* instructor = new Instructor(record.id, record.name, record.surname, record.age, record.experience, static_cast<Categories>(record.categories[0]));
-            loadedObjects[i] = instructor;
-            for (int j = 1; j < record.categoryCount; j++) 
-                instructor->addCategory(static_cast<Categories>(record.categories[j]));
-        }
-        for (int i = 0; i < records.getSize(); i++) {
-            PersonRecord record = records.get(i);
-            if (record.type == "ADMIN") 
-                loadedObjects[i] = new Admin(record.id, record.name, record.surname, record.age, record.password);
-        }
-        for (int i = 0; i < records.getSize(); i++) {
-            PersonRecord record = records.get(i);
-            if (record.type != "STUDENT")
-                continue;
-            Instructor* assignedInstructor = nullptr;
-            if (record.instructorId != 0) {
-                assignedInstructor = findInstructorById(record.instructorId, records, loadedObjects);
-                if (assignedInstructor == nullptr)
-                    throw NotFoundException("Cannot restore student's instructor.");
-            }
-            loadedObjects[i] = new Student(record.id, record.name, record.surname, record.age, static_cast<Categories>(record.category), assignedInstructor);
-        }
-        Collection<Person*> newMembers;
-        for (int i = 0; i < memberCount; i++) {
-            if (loadedObjects[i] == nullptr)
-                throw InvalidDataException("A database member was not restored.");
-            newMembers.add(loadedObjects[i]);
-        }
-        Collection<Person*> oldMembers(school.members);
-        school.members = newMembers;
-        school.nextId = loadedNextId;
-        transferredToSchool = true;
-        for (int i = 0; i < oldMembers.getSize(); i++)
-            delete oldMembers.get(i);
-        delete[] loadedObjects;
-        return true;
+        createInstructors(records, loadedObjects);
+        createAdmins(records, loadedObjects);
+        createStudents(records, loadedObjects);
+        installLoadedMembers(school, loadedObjects, memberCount, loadedNextId, transferredToSchool);
     }
     catch (...) {
-        if (!transferredToSchool) 
-            for (int i = 0; i < memberCount; i++)
-                delete loadedObjects[i];
+        if (!transferredToSchool)
+            deleteLoadedObjects(loadedObjects, memberCount);
         delete[] loadedObjects;
         throw;
     }
+    delete[] loadedObjects;
+}
+bool FileManager::loadDatabase(DrivingSchool& school) {
+    errno = 0;
+    std::FILE* fileCheck = nullptr;
+    errno_t errorCode = fopen_s(&fileCheck,databaseFile.c_str(),"r");
+    if (errorCode != 0 || fileCheck == nullptr) {
+        if (errorCode == ENOENT)
+            return false;
+        throw InvalidOperationException("Cannot access database file: " + databaseFile);
+    }
+    std::fclose(fileCheck);
+    std::ifstream in(databaseFile.c_str());
+    if (!in.is_open())
+        throw InvalidOperationException("Cannot open database file for reading: " + databaseFile);
+    int loadedNextId = 0;
+    int memberCount = 0;
+    Collection<PersonRecord> records;
+    int maxId = 0;
+
+    readDatabaseHeader(in, loadedNextId, memberCount);
+    readPersonRecords(in, memberCount, records, maxId);
+    if (loadedNextId <= maxId)
+        throw InvalidDataException("NEXT_ID must be greater than every stored ID.");
+    std::string endMarker;
+    if (!(in >> endMarker) || endMarker != "END")
+        throw InvalidDataException("Database END marker is missing.");
+
+    std::string extraData;
+    if (in >> extraData)
+        throw InvalidDataException("Unexpected data found after END marker.");
+
+    if (in.bad())
+        throw InvalidDataException("Error while reading database file.");
+    
+    validateStudentInstructorLinks(records);
+    restoreMembers(school, records, loadedNextId);
+    return true;
 }
 
 void FileManager::writeLog(const std::string& message) const {

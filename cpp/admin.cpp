@@ -79,13 +79,6 @@ void Admin::DeleteInstructor(DrivingSchool& school) {
 		throw OutOfRangeException(num, current.getSize());
 
 	Instructor* toDel = current.get(num - 1);
-	for (int i = 0; i < school.getMembers().getSize(); i++) {
-		if (school.getMembers().get(i)->getType() == "Student") {
-			Student* students = static_cast<Student*>(school.getMembers().get(i));
-			if (students->getInstructor() == toDel)
-				students->setInstructor(nullptr);
-		}
-	}
 	current.removeAt(num - 1);
 	school -= toDel;
 	std::cout << "Instructor successfully deleted.\n";
@@ -400,6 +393,4 @@ void Admin::financialCalculations() const {
 	return;
 }
 
-Admin::~Admin() {
-	std::cout << "Admin " << this->name << " " << this->surname << " has been deleted.\n";
-}
+Admin::~Admin() = default;

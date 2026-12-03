@@ -113,6 +113,4 @@ std::string Student::getType() const {
 	return "Student";
 }
 
-Student::~Student() {
-	std::cout << "Student " << this->name << " " << this->surname << " has been deleted." << std::endl;
-}
+Student::~Student() = default;

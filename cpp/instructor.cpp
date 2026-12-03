@@ -101,6 +101,4 @@ void Instructor::financialCalculations() const {
 	salaryCalculation(baseSalary, experienceBonus, categoryBonus, salary);
 }
 
-Instructor::~Instructor() {
-	std::cout << "Instructor " << this->name << " " << this->surname << " has been deleted." << std::endl;
-}
+Instructor::~Instructor() = default;

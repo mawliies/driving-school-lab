@@ -2,12 +2,12 @@
          DRIVING SCHOOL REPORT          
 ========================================
 
-Generated: 2026-12-03 18:15:43
+Generated: 2026-12-04 00:40:55
 
 GENERAL STATISTICS
-Total members: 18
-Students: 9
-Instructors: 6
+Total members: 19
+Students: 11
+Instructors: 5
 Administrators: 3
 
 ----------------------------------------
@@ -36,12 +36,6 @@ Name: Big Floppa
 Age: 22
 Driving experience: 1 years
 Categories: B, C, AM
-
-ID: 5
-Name: Ozzy Osborne
-Age: 70
-Driving experience: 43 years
-Categories: B, D, I
 
 ID: 6
 Name: Lana DelRay
@@ -110,7 +104,20 @@ Age: 27
 Desired category: D
 Instructor: Not assigned
 
-Students without an instructor: 5
+ID: 19
+Name: Anastasia W
+Age: 19
+Desired category: AM
+Instructor: Not assigned
+
+ID: 20
+Name: Daria Zhvirblia
+Age: 19
+Desired category: A
+Instructor: Lana DelRay
+Instructor ID: 6
+
+Students without an instructor: 6
 
 ----------------------------------------
 ADMINISTRATORS

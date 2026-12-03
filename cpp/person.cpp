@@ -26,6 +26,4 @@ void Person::printInfo() const {
 	std::cout << "Name: " << name << " " << surname << ".\nAge: " << age << ".";
 }
 
-Person::~Person() {
-	std::cout << "Base class Person was deleted.\n";
-}
+Person::~Person() = default;

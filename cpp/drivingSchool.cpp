@@ -119,8 +119,6 @@ void checkAge(int age, int newCategoryNum) {
 		throw OutOfRangeException(newCategoryNum, 6);
 	if (age < 16)
 		throw AgeRestrictionException("Registration failed: Student must be at least 16 years old to register!\n");
-	std::cout << "\nEnter student's desired license category (0-AM, 1-A, 2-B, 3-C, 4-D, 5-F, 6-I): " << std::endl;
-	std::cout << "[AUTO] " << newCategoryNum << "." << std::endl;
 	if (((age < 18 && age >= 16) && newCategoryNum != 0))
 		throw AgeRestrictionException("Registration failed : You can register this student only on license category AM!\n");
 	if (((age >= 18 && age < 21) && newCategoryNum >= 4))
@@ -167,7 +165,6 @@ void defining(DrivingSchool& school, Student* stud) {
 	std::cout << "The instructor has been assigned." << std::endl;
 	std::cout << "--------------------------------" << std::endl;
 	system("pause");
-	system("cls");
 }
 
 void DrivingSchool::registration() {
@@ -184,8 +181,6 @@ void DrivingSchool::registration() {
 
 	std::cout << "\nEnter your desired license category (0-AM, 1-A, 2-B, 3-C, 4-D, 5-F, 6-I): " << std::endl;
 	newCategoryNum = readInt("Expected input: integer");
-	if (newCategoryNum < 0 || newCategoryNum>6)
-		throw OutOfRangeException(newCategoryNum, 6);
 	checkAge(newAge, newCategoryNum);
 	Categories newCategory = static_cast<Categories>(newCategoryNum);
 
@@ -268,7 +263,7 @@ void DrivingSchool::findStudent() {
 	if (found != nullptr) {	
 		system("cls");
 		std::cout << "You have successfully logged into your profile!\n--------------------------------\n";
-
+		system("pause");
 		this->profile(found);
 	}
 	else {			
@@ -330,7 +325,7 @@ void DrivingSchool::information() {
 			  system("cls");
 			  std::string typing;
 			  std::cout << "Type the exactly mark of the car (e.g. Hyundai Accent (Automatic))...\n";
-			  std::cin.ignore();
+			  std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 			  std::getline(std::cin, typing);
 			  int i = car.findElement(typing);
 			  if (i == -1)
@@ -433,6 +428,8 @@ void menu(DrivingSchool& school) {
 	int choice = 0;
 	bool toDo = true;
 	while (toDo) {
+		system("cls");
+		std::cout << "==== DRIVING SCHOOL ====\n";
 		std::cout << "\n--1. Log in as a student.\n--2. Log in as an administrator.\n--3. View general information.\n--4. View statistics.\n--5. Exit program.\n";
 
 		try {

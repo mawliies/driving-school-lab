@@ -67,6 +67,15 @@ public:
     void writePersonRecord(std::ofstream& out, Person* person) const;
     void saveDatabase(const DrivingSchool& school) const;
 
+    void readDatabaseHeader(std::ifstream& in, int& loadedNextId, int& memberCount) const;
+    void readPersonRecords(std::ifstream& in, int memberCount, Collection<PersonRecord>& records, int& maxId) const;
+    void validateStudentInstructorLinks(Collection<PersonRecord>& records) const;
+    void restoreMembers(DrivingSchool& school, Collection<PersonRecord>& records, int loadedNextId) const;
+    void createInstructors(Collection<PersonRecord>& records, Person** loadedObjects) const;
+    void createAdmins(Collection<PersonRecord>& records, Person** loadedObjects) const;
+    void createStudents(Collection<PersonRecord>& records, Person** loadedObjects) const;
+    void installLoadedMembers(DrivingSchool& school, Person** loadedObjects, int memberCount, int loadedNextId, bool& transferredToSchool) const;
+    void deleteLoadedObjects(Person** loadedObjects, int memberCount) const;
     bool readPersonRecord(std::ifstream& in, PersonRecord& record) const;
     Instructor* findInstructorById(int instructorId, Collection<PersonRecord>& records, Person** loadedObjects) const;
     bool loadDatabase(DrivingSchool& school);
