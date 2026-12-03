@@ -1,0 +1,131 @@
+========================================
+         DRIVING SCHOOL REPORT          
+========================================
+
+Generated: 2026-12-03 18:15:43
+
+GENERAL STATISTICS
+Total members: 18
+Students: 9
+Instructors: 6
+Administrators: 3
+
+----------------------------------------
+INSTRUCTORS
+----------------------------------------
+ID: 1
+Name: Borat Sagdiev
+Age: 54
+Driving experience: 25 years
+Categories: AM, A
+
+ID: 2
+Name: Baby Yoda
+Age: 50
+Driving experience: 20 years
+Categories: B
+
+ID: 3
+Name: Skibidi Toilet
+Age: 25
+Driving experience: 3 years
+Categories: C, D, F
+
+ID: 4
+Name: Big Floppa
+Age: 22
+Driving experience: 1 years
+Categories: B, C, AM
+
+ID: 5
+Name: Ozzy Osborne
+Age: 70
+Driving experience: 43 years
+Categories: B, D, I
+
+ID: 6
+Name: Lana DelRay
+Age: 20
+Driving experience: 1 years
+Categories: B, AM, A
+
+----------------------------------------
+STUDENTS
+----------------------------------------
+ID: 7
+Name: Daria Zhvirblya
+Age: 19
+Desired category: A
+Instructor: Not assigned
+
+ID: 8
+Name: Jane Dou
+Age: 25
+Desired category: C
+Instructor: Not assigned
+
+ID: 9
+Name: Walter White
+Age: 51
+Desired category: D
+Instructor: Skibidi Toilet
+Instructor ID: 3
+
+ID: 10
+Name: Peter Parker
+Age: 16
+Desired category: AM
+Instructor: Not assigned
+
+ID: 11
+Name: Dexter Morgan
+Age: 33
+Desired category: B
+Instructor: Lana DelRay
+Instructor ID: 6
+
+ID: 12
+Name: Nana Osaki
+Age: 21
+Desired category: F
+Instructor: Not assigned
+
+ID: 13
+Name: Kurt Cobain
+Age: 27
+Desired category: AM
+Instructor: Borat Sagdiev
+Instructor ID: 1
+
+ID: 14
+Name: Vivienne Westwood
+Age: 17
+Desired category: AM
+Instructor: Big Floppa
+Instructor ID: 4
+
+ID: 18
+Name: kkk wew
+Age: 27
+Desired category: D
+Instructor: Not assigned
+
+Students without an instructor: 5
+
+----------------------------------------
+ADMINISTRATORS
+----------------------------------------
+ID: 15
+Name: Irina Skiba
+Age: 25
+
+ID: 16
+Name: Roman Molchanov
+Age: 32
+
+ID: 17
+Name: Giga Chad
+Age: 43
+
+========================================
+END OF REPORT

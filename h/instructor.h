@@ -1,5 +1,6 @@
 #pragma once
 #include "person.h"
+#include "drivingSchool.h"
 #include "Collection.h"
 #include <string>
 #include <vector>
@@ -7,7 +8,6 @@
 
 class Student;
 class DrivingSchool;
-enum Categories;
 
 class Instructor :public Person {
 private:

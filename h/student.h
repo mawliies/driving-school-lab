@@ -1,10 +1,10 @@
 #pragma once
 #include "person.h"
+#include "drivingSchool.h"
 #include <string>
 #include <iostream>
 class Instructor;
 class DrivingSchool;
-enum Categories;
 
 class Student : public Person{
 private:

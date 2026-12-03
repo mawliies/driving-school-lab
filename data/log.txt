@@ -1,0 +1,51 @@
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=1 | name=Borat Sagdiev
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=2 | name=Baby Yoda
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=3 | name=Skibidi Toilet
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=4 | name=Big Floppa
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=5 | name=Ozzy Osborne
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Instructor | id=6 | name=Lana DelRay
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=7 | name=Daria Zhvirblya
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=8 | name=Jane Dou
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=9 | name=Walter White
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=10 | name=Peter Parker
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=11 | name=Dexter Morgan
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=12 | name=Nana Osaki
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=13 | name=Kurt Cobain
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Student | id=14 | name=Vivienne Westwood
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Administrator | id=15 | name=Irina Skiba
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Administrator | id=16 | name=Roman Molchanov
+2026-12-03 18:08:05 | MEMBER_ADDED | type=Administrator | id=17 | name=Giga Chad
+2026-12-03 18:08:05 | INITIAL_DATABASE_CREATED
+2026-12-03 18:09:04 | DATABASE_LOADED
+2026-12-03 18:09:08 | DATABASE_SAVED
+2026-12-03 18:09:08 | REPORT_GENERATED
+2026-12-03 18:10:26 | DATABASE_LOADED
+2026-12-03 18:10:48 | DATABASE_LOADED
+2026-12-03 18:11:13 | MEMBER_ADDED | type=Student | id=18 | name=kkk wew
+2026-12-03 18:11:39 | DATABASE_SAVED
+2026-12-03 18:11:39 | REPORT_GENERATED
+2026-12-03 18:12:00 | DATABASE_LOADED
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=1 | name=Borat Sagdiev
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=2 | name=Baby Yoda
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=3 | name=Skibidi Toilet
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=4 | name=Big Floppa
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=5 | name=Ozzy Osborne
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Instructor | id=6 | name=Lana DelRay
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=7 | name=Daria Zhvirblya
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=8 | name=Jane Dou
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=9 | name=Walter White
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=10 | name=Peter Parker
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=11 | name=Dexter Morgan
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=12 | name=Nana Osaki
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=13 | name=Kurt Cobain
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Student | id=14 | name=Vivienne Westwood
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Administrator | id=15 | name=Irina Skiba
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Administrator | id=16 | name=Roman Molchanov
+2026-12-03 18:14:09 | MEMBER_ADDED | type=Administrator | id=17 | name=Giga Chad
+2026-12-03 18:14:09 | INITIAL_DATABASE_CREATED
+2026-12-03 18:14:37 | DATABASE_SAVED
+2026-12-03 18:14:37 | REPORT_GENERATED
+2026-12-03 18:15:26 | DATABASE_LOADED
+2026-12-03 18:15:43 | DATABASE_SAVED
+2026-12-03 18:15:43 | REPORT_GENERATED
+2026-12-03 18:17:01 | DATABASE_LOADED

@@ -4,7 +4,7 @@
 #include "instructor.h"	
 #include "student.h"
 #include "admin.h"
-#include "FileManager.h"
+#include "fileManager.h"
 #include <limits>
 
 std::string ctgToString(Categories ctg) {
@@ -28,13 +28,6 @@ std::string ctgToString(Categories ctg) {
 }
 
 DrivingSchool::DrivingSchool() : nextId(1), fileManager(nullptr) {}
-int DrivingSchool::getNextId() const {
-	return nextId;
-}
-
-void DrivingSchool::setFileManager(FileManager* manager) {
-	fileManager = manager;
-}
 
 void DrivingSchool::logEvent(const std::string& message) const {
 	if (fileManager != nullptr)
@@ -440,8 +433,6 @@ void menu(DrivingSchool& school) {
 	int choice = 0;
 	bool toDo = true;
 	while (toDo) {
-		system("cls");
-		std::cout << "-----------DRIVING SCHOOL-----------" << std::endl;
 		std::cout << "\n--1. Log in as a student.\n--2. Log in as an administrator.\n--3. View general information.\n--4. View statistics.\n--5. Exit program.\n";
 
 		try {
